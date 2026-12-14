@@ -5,7 +5,7 @@ import com.axialeaa.blockybubbles.config.BlockyBubblesConfig;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
-import net.minecraft.resources.RegistryOps;
+import net.minecraft.core.HolderGetter;
 import org.jspecify.annotations.Nullable;
 
 import java.util.function.Function;
@@ -21,7 +21,7 @@ public abstract class ConfigOptionResourceCondition<T> implements ResourceCondit
 	public abstract Function<BlockyBubblesConfig, T> option();
 
 	@Override
-	public boolean test(RegistryOps.@Nullable RegistryInfoLookup registryInfo) {
+	public boolean test(HolderGetter.@Nullable Provider registryInfo) {
 		return this.option().apply(BlockyBubbles.getConfig()).equals(this.valueToMatch);
 	}
 

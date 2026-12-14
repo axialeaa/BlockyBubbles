@@ -16,7 +16,7 @@ public abstract class EntityMixin {
 
     @Shadow protected abstract BlockState getBlockStateOnLegacy();
 
-    @ModifyExpressionValue(method = "canSpawnSprintParticle", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;isInWater()Z"))
+    @ModifyExpressionValue(method = "canSpawnSprintParticle", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;isInLiquid()Z"))
     private boolean shouldIgnoreSprintingBlock(boolean original) {
         return original || this.getBlockStateOnLegacy().is(Blocks.BUBBLE_COLUMN);
     }

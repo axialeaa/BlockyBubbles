@@ -1,11 +1,10 @@
-package com.axialeaa.blockybubbles.compat.frozenlib;
+package com.axialeaa.blockybubbles.compat.model;
 
 import com.axialeaa.blockybubbles.BlockyBubbles;
 import com.axialeaa.blockybubbles.config.BlockyBubblesConfig;
 import net.fabricmc.fabric.api.client.model.loading.v1.wrapper.WrapperBlockStateModel;
 import net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView;
 import net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter;
-import net.frozenblock.lib.block.api.waterlike.WaterLikeBlock;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.color.block.BlockTintSource;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
@@ -16,7 +15,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.BubbleColumnBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
 
@@ -25,14 +23,13 @@ import java.util.function.Predicate;
 
 public class InternalBubbleColumnBlockStateModel extends WrapperBlockStateModel {
 
-    public InternalBubbleColumnBlockStateModel(BlockStateModel model) {
+	public InternalBubbleColumnBlockStateModel(BlockStateModel model) {
         super(model);
-    }
+	}
 
     @Override
     public void emitQuads(QuadEmitter emitter, BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random, Predicate<@Nullable Direction> cullTest) {
-		BlockState bubbleColumn = getBubbleColumnFor(state);
-	    List<BlockTintSource> tints = Minecraft.getInstance().getBlockColors().getTintSources(bubbleColumn);
+	    List<BlockTintSource> tints = Minecraft.getInstance().getBlockColors().getTintSources(Blocks.BUBBLE_COLUMN.defaultBlockState());
 
 		emitter.pushTransform(quad -> {
 			BlockyBubblesConfig config = BlockyBubbles.getConfig();
@@ -50,10 +47,6 @@ public class InternalBubbleColumnBlockStateModel extends WrapperBlockStateModel 
 			emitter.popTransform();
 		}
     }
-
-	public static BlockState getBubbleColumnFor(BlockState waterLike) {
-		return Blocks.BUBBLE_COLUMN.defaultBlockState().setValue(BubbleColumnBlock.DRAG_DOWN, WaterLikeBlock.isDraggingDownAsBubbleColumn(waterLike));
-	}
 
 	private static boolean tintQuad(BlockAndTintGetter level, BlockPos pos, BlockState state, MutableQuadView quad, List<BlockTintSource> tints) {
 		int index = quad.tintIndex();
@@ -89,19 +82,19 @@ public class InternalBubbleColumnBlockStateModel extends WrapperBlockStateModel 
             return new InternalBubbleColumnBlockStateModel(unbaked.bake(blockState, modelBakery));
         }
 
-        @Override
-        public Object visualEqualityGroup(BlockState blockState) {
-			return new WrappedKey(unbaked.visualEqualityGroup(blockState));
-        }
+		@Override
+		public Object visualEqualityGroup(BlockState blockState) {
+			return new WrappedKey(this.unbaked.visualEqualityGroup(blockState));
+		}
 
-        @Override
-        public void resolveDependencies(Resolver resolver) {
-            unbaked.resolveDependencies(resolver);
-        }
+		@Override
+		public void resolveDependencies(Resolver resolver) {
+			this.unbaked.resolveDependencies(resolver);
+		}
 
-    }
+	}
 
 	/// A new record will not be equal to the subkey, but two of those new records with the same subkey will equal eachother
-	private record WrappedKey(Object subkey) {}
+	public record WrappedKey(Object subkey) {}
 
 }

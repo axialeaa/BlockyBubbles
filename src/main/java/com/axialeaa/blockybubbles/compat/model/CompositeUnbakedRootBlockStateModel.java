@@ -1,4 +1,4 @@
-package com.axialeaa.blockybubbles.compat.frozenlib;
+package com.axialeaa.blockybubbles.compat.model;
 
 import net.fabricmc.fabric.api.client.model.loading.v1.CompositeBlockStateModel;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModel;

@@ -1,8 +1,8 @@
 {
     "pack": {
         "description": "",
-        "min_format": 88,
-        "max_format": 88
+        "min_format": 104,
+        "max_format": 104
     },
     "fabric:overlays": {
         "entries": [

@@ -1,6 +1,7 @@
 package com.axialeaa.blockybubbles.mixin.compat.frozenlib;
 
-import com.axialeaa.blockybubbles.compat.frozenlib.FrozenLibCompatModelLoadingPlugin;
+import com.axialeaa.blockybubbles.BlockyBubbles;
+import com.axialeaa.blockybubbles.compat.frozenlib.FrozenLibCompatPlugin;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.world.level.block.state.BlockState;
@@ -13,7 +14,7 @@ public class CullfaceMethodSelfMixin {
 
 	@ModifyReturnValue(method = "test(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Direction;)Z", at = @At("RETURN"))
 	private boolean modifyShouldCull(boolean original, @Local(argsOnly = true, name = "stateFrom") BlockState stateFrom) {
-		return FrozenLibCompatModelLoadingPlugin.renderWaterLikeBubbleColumn(stateFrom) || original;
+		return FrozenLibCompatPlugin.INSTANCE.hasInternalBubbleColumn(BlockyBubbles.getConfig(), stateFrom) || original;
 	}
 
 }

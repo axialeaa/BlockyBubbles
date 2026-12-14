@@ -1,1 +1,1 @@
-Quick port to 26.3! I'm slightly changing the way I publish builds to GitHub and Modrinth. You may notice some minor changes to version pages going forward.
+Just an update to 26.4. The minor version number has been incremented because of some back-end changes that most likely won't affect you!

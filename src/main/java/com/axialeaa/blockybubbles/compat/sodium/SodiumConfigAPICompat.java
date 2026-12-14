@@ -9,9 +9,6 @@ import net.minecraft.network.chat.Component;
 
 import static com.axialeaa.blockybubbles.config.ConfigHelper.*;
 
-/**
- * This is <b>the only place</b> where sodium packages should be referenced so as to avoid crashes when sodium is not installed!
- */
 public class SodiumConfigAPICompat implements ConfigEntryPoint {
 
 	private static final int THEME_COLOR = 0xFF77D9FF;

@@ -16,9 +16,12 @@ public abstract class SpriteContentsMixin {
 
     @ModifyExpressionValue(method = "createAnimatedTexture", at = @At(value = "NEW", target = "(Lnet/minecraft/client/renderer/texture/SpriteContents;Ljava/util/List;IZ)Lnet/minecraft/client/renderer/texture/SpriteContents$AnimatedTexture;"))
     private SpriteContents.AnimatedTexture markAnimatable(SpriteContents.AnimatedTexture original) {
-		//noinspection CastToIncompatibleInterface
-		((ConditionalAnimatedTexture) original).blockyBubbles$setCanAnimate(!this.name().getNamespace().equals(BlockyBubbles.MOD_ID) || BlockyBubbles.getConfig().hasAnimations());
-        return original;
+		if (this.name().getNamespace().equals(BlockyBubbles.MOD_ID) && !BlockyBubbles.getConfig().hasAnimations()) {
+			//noinspection CastToIncompatibleInterface
+			((ConditionalAnimatedTexture) original).blockyBubbles$setCanAnimate(false);
+		}
+
+		return original;
     }
 
 }
